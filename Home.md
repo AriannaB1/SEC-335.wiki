@@ -146,6 +146,7 @@ NMAP is the most widely used tool
 * Ports that are confirmed to be filtered will have an icmp response of type 3 with codes of 1,2,9,10, or 13, indicating various unreachable errors
 
 # Host Discovery
+### One liner to ping ip's in the range of 10.0.5.2 - 10.0.5.50 
 for ip in $(seq 2..50); 
 
 do ping -c  1  "10.0.5.${ip}" 
@@ -154,8 +155,10 @@ do ping -c  1  "10.0.5.${ip}"
 
 | grep -o -E "10.0.5.${ip}; done
 
+### One liner that uses fping to scan ips's 10.0.5.2-50
 sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
 
+### One liner that uses nmap -sn to scan 10.0.5.21
 sudo nmap -sn 10.0.5.21
 
 ### Bash script that conducts an nmap -sn scan of 10.0.5.2-50
