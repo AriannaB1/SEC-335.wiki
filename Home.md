@@ -1,10 +1,10 @@
 Welcome to the SEC-335 wiki!
 
-SEC-335 Notes
+# SEC-335 Notes
 
 Definition of Pen testing - defined as a legal and authorized attempt to locate and successfully exploit computer systems for the purpose of making those systems more secure
 
-**Types of Security Assessments**
+## Types of Security Assessments
 * Vulnerability scanning/assessment
 * Identifies potential vulnerabilities
 * Identify and fix potential vulnerabilities
