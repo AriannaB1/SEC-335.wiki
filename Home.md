@@ -28,6 +28,7 @@ Definition of Pen testing - defined as a legal and authorized attempt to locate 
 * Simulate what an attacker would do
 
 **Phases of Pen Testing**
+
 Reconnaissance
 * Identify potential targets
 * No integration with environment yet!	
