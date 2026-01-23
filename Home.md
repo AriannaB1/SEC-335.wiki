@@ -47,6 +47,7 @@ Reporting
 * Difference between attackers and testers!
 
 **Reconnaissance**
+
 Active vs passive recon
 * Passive - open-source intelligence (OSINT), publicly available information 
 * Active - interacting directly with the target - Need permission if going beyond public access
