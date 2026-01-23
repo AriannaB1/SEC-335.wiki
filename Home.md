@@ -145,15 +145,14 @@ NMAP is the most widely used tool
 * Closed udp ports can be identity by an icmp response with a type 3 and code 3 response (port unreachable)
 * Ports that are confirmed to be filtered will have an icmp response of type 3 with codes of 1,2,9,10, or 13, indicating various unreachable errors
 
-**Host Discovery**
-
+# Host Discovery
 for ip in $(seq 2..50); do ping -c 1 "10.0.5.${ip}" | grep "64 bytes from" | grep -o -E "10.0.5${ip}; done
 
 sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
 
 sudo nmap -sn 10.0.5.21
 
-# Bash script that conducts an nmap -sn scan of 10.0.5.2-50
+### Bash script that conducts an nmap -sn scan of 10.0.5.2-50
 for ip in {2..50}; do
 
 parameter=$(nmap -n -vv -sn "10.0.5.${ip}" | grep "Host is up")
