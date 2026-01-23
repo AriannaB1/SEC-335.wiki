@@ -147,13 +147,9 @@ NMAP is the most widely used tool
 
 # Host Discovery
 ### One liner to ping ip's in the range of 10.0.5.2 - 10.0.5.50 
-for ip in $(seq 2..50); 
+for ip in $(seq 2..50); do
 
-do ping -c  1  "10.0.5.${ip}" 
-
-| grep "64 bytes from" 
-
-| grep -o -E "10.0.5.${ip}; done
+ping -c  1  "10.0.5.${ip}" | grep "64 bytes from" | grep -o -E "10.0.5.${ip}; done
 
 ### One liner that uses fping to scan ips's 10.0.5.2-50
 sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
