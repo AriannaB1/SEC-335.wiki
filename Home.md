@@ -144,3 +144,18 @@ NMAP is the most widely used tool
 * If no response is received, then the port could be open or could be filtered by a device like a firewall
 * Closed udp ports can be identity by an icmp response with a type 3 and code 3 response (port unreachable)
 * Ports that are confirmed to be filtered will have an icmp response of type 3 with codes of 1,2,9,10, or 13, indicating various unreachable errors
+
+**Host Discovery**
+
+for ip in $(seq 2 50); do ping -c 1 "10.0.5.${ip}" | grep "64 bytes from" | grep -o -E "10.0.5${ip}; done
+
+sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
+
+sudo nmap -sn 10.0.5.21
+
+for ip in {2..50}; do
+parameter=$(nmap -n -vv -sn "10.0.5.${ip}" | grep "Host is up")
+if [ 1 -z "$parameter" ]; then
+echo "10.0.5.${ip}"
+fi
+done
