@@ -4,7 +4,7 @@ SEC-335 Notes
 
 Definition of Pen testing - defined as a legal and authorized attempt to locate and successfully exploit computer systems for the purpose of making those systems more secure
 
-Types of security assessments
+**Types of Security Assessments**
 * Vulnerability scanning/assessment
 * Identifies potential vulnerabilities
 * Identify and fix potential vulnerabilities
@@ -16,12 +16,13 @@ Types of security assessments
 * Attempts to emulate a specific adversary/threats
 
 **Transparent vs Opaque Box Testing**
-Transparent Box 
+
+**Transparent Box**
 * AKA white box, open box
 * Testers have knowledge of target systems/networks
 * Work with and/or get documentation from system administrators 
 
-Opaque Box
+**Opaque Box**
 * AKA black box, closed box
 * Tests have no knowledge of target systems/networks 
 * Simulate what an attacker would do
@@ -37,12 +38,12 @@ Scanning
 
 Exploitation
 * Attempt to exploit vulnerabilities found in scanning phase
-* Post-exploitation and maintaining access
+
+Post-exploitation and maintaining access
 * Maintain persistence, pivot, escalate privileges
 
 Reporting
-
-Difference between attackers and testers!
+* Difference between attackers and testers!
 
 **Reconnaissance**
 Active vs passive recon
