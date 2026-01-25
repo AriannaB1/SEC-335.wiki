@@ -154,19 +154,6 @@ sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
 ### One liner that uses nmap -sn to scan 10.0.5.21
 sudo nmap -sn 10.0.5.21
 
-### Bash script that conducts an nmap -sn scan of 10.0.5.2-50
-for ip in {2..50}; do
-
-parameter=$(nmap -n -vv -sn "10.0.5.${ip}" | grep "Host is up")
-
-if [ 1 -z "$parameter" ]; then
-
-echo "10.0.5.${ip}"
-
-fi
-
-done
-
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had wrote a script so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
