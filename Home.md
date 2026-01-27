@@ -158,10 +158,10 @@ sudo nmap -sn 10.0.5.21
 This command scans the specified port on the target IP address to check if they are open, closed, or filtered. It helps identify which services are running on specific ports of a remote system.
 * sudo nmap -p (port) (ip addr)
 
-This command scans the specified port on the target IP address and attempts to detect the version of the service running on each open port. The `-sV` flag enables version detection, which helps identify the software and version running on the port.
+This command scans the specified port on the target IP address and attempts to detect the version of the service running on each open port. The -sV flag enables version detection, which helps identify the software and version running on the port.
 * sudo nmap -sV -p (port) (ip addr)
 
-This command performs a scan on the specified port of the target IP address and the flag `-A` enables OS detection, version detection, script scanning, and traceroute.
+This command performs a scan on the specified port of the target IP address and the flag -A enables OS detection, version detection, script scanning, and traceroute.
 * sudo nmap -A -p (port) (ip addr)
 
 This command scans a range of ports on the target IP address.
@@ -170,7 +170,7 @@ This command scans a range of ports on the target IP address.
 This command scans a range of ports on the target IP address, skipping the host discovery phase and attempting to detect the versions of services running on the open ports. The -Pn flag tells Nmap not to check if the host is alive, the -p (port)-(port) specifies the range of ports to scan, and the -sV flag enables version detection to identify the software and version running on each open port.
 * sudo nmap -Pn -p (port)-(port) -sV (ip addr)
 
-This command performs an aggressive scan on the specified ports of the target IP address. It skips the host discovery process with the `-Pn` flag, scans the listed ports with the `-p` flag, and uses the `-A` flag to enable OS detection, version detection, script scanning, and traceroute.
+This command performs an aggressive scan on the specified ports of the target IP address. It skips the host discovery process with the -Pn flag, scans the listed ports with the -p flag, and uses the -A flag to enable OS detection, version detection, script scanning, and traceroute.
 * sudo nmap -A -Pn -p (port),(port),(port),(port) (ip addr)
 
 # Reflections 
