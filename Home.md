@@ -154,6 +154,28 @@ sudo fping -g -a 10.0.5.2 10.0.5.50 2> /dev/null
 ### One liner that uses nmap -sn to scan 10.0.5.21
 sudo nmap -sn 10.0.5.21
 
+# Nmap Commands
+This command scans the specified port on the target IP address to check if they are open, closed, or filtered. It helps identify which services are running on specific ports of a remote system.
+* sudo nmap -p (port) (ip addr)
+
+This command scans the specified port on the target IP address and attempts to detect the version of the service running on each open port. The `-sV` flag enables version detection, which helps identify the software and version running on the port.
+* sudo nmap -sV -p (port) (ip addr)
+
+This command performs a scan on the specified port of the target IP address and the flag `-A` enables OS detection, version detection, script scanning, and traceroute.
+* sudo nmap -A -p (port) (ip addr)
+
+This command scans a range of ports on the target IP address.
+* sudo nmap -p (port)-(port) (ip addr)
+
+This command scans a range of ports on the target IP address, skipping the host discovery phase and attempting to detect the versions of services running on the open ports. The -Pn flag tells Nmap not to check if the host is alive, the -p (port)-(port) specifies the range of ports to scan, and the -sV flag enables version detection to identify the software and version running on each open port.
+* sudo nmap -Pn -p (port)-(port) -sV (ip addr)
+
+This command performs an aggressive scan on the specified ports of the target IP address. It skips the host discovery process with the `-Pn` flag, scans the listed ports with the `-p` flag, and uses the `-A` flag to enable OS detection, version detection, script scanning, and traceroute.
+* sudo nmap -A -Pn -p (port),(port),(port),(port) (ip addr)
+
 # Reflections 
 ### Activity 2.1
-In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had wrote a script so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
+In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
+
+### Port Scanning 2
+During this lab I had one problem. When I was trying to run the nmap command to scan the ports 1-6000 after enabling printer and file sharing it wouldn't show the 3 other open ports. It turns out that my VM's network profile is set to public rather than private, so I had to change the printer and file sharing settings for the public section not the private section. This lab taught me how to use flags for nmap that I do not have experience with, like -A and -Pn. 
