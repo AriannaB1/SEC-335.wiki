@@ -173,9 +173,19 @@ This command scans a range of ports on the target IP address, skipping the host 
 This command performs an aggressive scan on the specified ports of the target IP address. It skips the host discovery process with the -Pn flag, scans the listed ports with the -p flag, and uses the -A flag to enable OS detection, version detection, script scanning, and traceroute.
 * sudo nmap -A -Pn -p (port),(port),(port),(port) (ip addr)
 
+# DNS Enumeration Commands
+This command looks for the hostname associated with the ip address by asking the DNS server.
+* nslookup (ip) (dns server)
+
+This command looks up DNS servers and puts them into a text file.
+* sudo nmap -Pn -p 53 --open 10.0.5.0/24 -oG dns-servers2.txt    
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
 
 ### Port Scanning 2
 During this lab I had one problem. When I was trying to run the nmap command to scan the ports 1-6000 after enabling printer and file sharing it wouldn't show the 3 other open ports. It turns out that my VM's network profile is set to public rather than private, so I had to change the printer and file sharing settings for the public section not the private section. This lab taught me how to use flags for nmap that I do not have experience with, like -A and -Pn. 
+
+### Activity 3.1
+In this lab I ran into some issues that were out of my control. The DNS server was not connected to any IPs I tried to use the nslookup command. This unfortunately led to me being unable to complete some of the deliverables. I was still able to get my DNS resolver script to run in a successful way, it unfortunately just did not work for this assignment because the DNS server is not set up right. I did successfully get the zone transfer part to work. 
