@@ -180,6 +180,9 @@ This command looks for the hostname associated with the ip address by asking the
 This command looks up DNS servers and puts them into a text file.
 * sudo nmap -Pn -p 53 --open 10.0.5.0/24 -oG dns-servers2.txt    
 
+This command uses reverse DNS lookups to list hosts and it shows the resolved names and IP info.
+* sudo nmap -sL --dns-servers 10.0.5.1 10.0.5.0/24 | awk -F 'for ' '/Nmap scan report/{print $2}'
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
