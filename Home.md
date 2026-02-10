@@ -183,6 +183,15 @@ This command looks up DNS servers and puts them into a text file.
 This command uses reverse DNS lookups to list hosts and it shows the resolved names and IP info.
 * sudo nmap -sL --dns-servers 10.0.5.1 10.0.5.0/24 | awk -F 'for ' '/Nmap scan report/{print $2}'
 
+# Exploiting Cupcake
+I determined the versions of the two services exposed by cupcake by using -sV in my script to output the version of the services. I found the OS's and releases on https://unix.stackexchange.com/questions/121001/how-to-upgrade-apache-2-2-15-to-2-4-4-in-centos and https://github.com/dev-sec/ssh-baseline/issues/125. 
+* How you dealt with parsing nmap result with nmaptocsv
+* The techniques you used to invoke remote code execution
+* The generation of a list of passwords and subsequent ssh bruteforce
+* Transfer of files using python and wget or any other mechanism you chose
+* Compiling and running a privilege escalation exploit (It can be different than the demo!)
+
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
