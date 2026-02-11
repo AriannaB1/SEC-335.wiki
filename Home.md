@@ -219,3 +219,6 @@ During this lab I had one problem. When I was trying to run the nmap command to 
 
 ### Activity 3.1
 In this lab I ran into some issues that were out of my control. The DNS server was not connected to any IPs I tried to use the nslookup command. This unfortunately led to me being unable to complete some of the deliverables. I was still able to get my DNS resolver script to run in a successful way, it unfortunately just did not work for this assignment because the DNS server is not set up right. I did successfully get the zone transfer part to work. 
+
+### Activity 4.1
+In this lab I used different commands to try to exploit the cupcake machine. The biggest issue I ran into while doing this lab was trying to gain root access on the cupcake machine. I could not figure out how to get my cow file to run, but it turns out it was because the machine had not been restored after other people had used it. I ended up opening the /tmp/passwd.bak file and changing the name of the file, this allowed me to run ./cow and create a user and password so I could gain root access on the system. 
