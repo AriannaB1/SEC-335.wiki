@@ -222,3 +222,5 @@ In this lab I ran into some issues that were out of my control. The DNS server w
 
 ### Activity 4.1
 In this lab I used different commands to try to exploit the cupcake machine. The biggest issue I ran into while doing this lab was trying to gain root access on the cupcake machine. I could not figure out how to get my cow file to run, but it turns out it was because the machine had not been restored after other people had used it. I ended up opening the /tmp/passwd.bak file and changing the name of the file, this allowed me to run ./cow and create a user and password so I could gain root access on the system. 
+
+### Lab 5.1
