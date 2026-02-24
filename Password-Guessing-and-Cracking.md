@@ -21,3 +21,45 @@ This command uses the mangled password file and the username provided to try to 
 
 # Issues That Occurred
 One big issue I faced during this lab was when I was running the dirb command to try to find the secret domain I was not getting any secret domains. The problem ended up being that i was adding "/bios" to the end of the web address, when it just needed to be http://10.0.x.x/.
+
+# How to Grab Password Hashes
+### Commands Used
+* tail -n 3 /etc/passwd 
+* tail -n 3 /etc/shadow
+These commands dump the last three entries in the passwd file and the shadow file. The can be copied out into your own files, such as etc_passwd.txt and etc_shadow.txt which is what I did. 
+ 
+# Shadow File Format
+username:$6$rounds=1000$HashedPassword:LastPasswordChange:MiniumumPasswordAge:MaximimumPasswordAge:PasswordWarningPeriod:::
+
+* Username - the username in plaintext
+* $6$ - hash type, in this case sha512
+* rounds=1000 - sets the hashing rounds to 1000
+* $HashedPassword - the password in hash form
+* LastPasswordChange - this displays a number that shows how long its been since the password has been changed for that user
+* MinimumPasswordAge - this displays a number that shows the minimum number of days required before a user can change their password
+* MaximumPasswordAge - this displays the number of days before the password must be changed
+* ::: - these are extra fields that have been left blank
+
+# Unshadow
+### Command Used
+unshadow etc_passwd.txt etc_shadow.txt > unshadowed.txt
+
+### What It Does
+This command combines the passwd and shadow files into one so that JtR can be used against it.
+
+# Cracking with John
+### Command Used
+john --wordlist=/usr/share/wordlists/rockyou.txt unshadowed.txt
+
+### What It Does
+This command runs John the Ripper against the hashes in the unshadowed.txt file. It takes one word at a time from rockyou.txt, combines it with the salt from each hash in unshadowed.txt, runs it through sha512 with 1000 rounds, and compares the result to the stored hash. If it matches the password is cracked and is displayed.
+
+# Cracking with Hashcat
+### Command Used
+hashcat -m 1800 -a 0 -o cracked.txt unshadowed.txt /usr/share/wordlists/rockyou.txt
+
+### What It Does
+This command runs hashcat against the unshadowed hashes using the rockyou wordlist. The -m 1800 tells hashcat the hash type is sha512, -a 0 specifies a straight dictionary attack, -o cracked.txt saves any cracked passwords to an output file, unshadowed.txt is the file containing the hashes to crack, and rockyou.txt is the wordlist it pulls possible passwords from. 
+
+# Link for Hash Code Explanations and Options
+https://linuxize.com/post/etc-shadow-file/
