@@ -26,6 +26,8 @@ One big issue I faced during this lab was when I was running the dirb command to
 ### Commands Used
 * tail -n 3 /etc/passwd 
 * tail -n 3 /etc/shadow
+
+### What They Do
 These commands dump the last three entries in the passwd file and the shadow file. The can be copied out into your own files, such as etc_passwd.txt and etc_shadow.txt which is what I did. 
  
 # Shadow File Format
