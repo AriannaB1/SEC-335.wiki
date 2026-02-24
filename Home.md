@@ -224,3 +224,7 @@ In this lab I ran into some issues that were out of my control. The DNS server w
 In this lab I used different commands to try to exploit the cupcake machine. The biggest issue I ran into while doing this lab was trying to gain root access on the cupcake machine. I could not figure out how to get my cow file to run, but it turns out it was because the machine had not been restored after other people had used it. I ended up opening the /tmp/passwd.bak file and changing the name of the file, this allowed me to run ./cow and create a user and password so I could gain root access on the system. 
 
 ### Lab 5.1
+In this lab I did not run into many issues. One issue I had was looking for the hidden directory using dirb, the problem was I was using http://10.0.x.x/bios when i should have just been using http://10.0.x.x/. I also struggled and was unable to find samwise's ssh password. I could not find Peregrin's password for httpd either. 
+
+### Lab 6.1
+In this lab I did not run into any trouble. All of the commands worked correctly, it just took a long time since I had to use rockyou.txt as the wordlist for both hashcat and JtR. I think that using generated passwords and keeping them in a password manger is very important because there are so many kinds of leaked passwords that are easily findable. Its important to have very unique, hard to crack passwords.
