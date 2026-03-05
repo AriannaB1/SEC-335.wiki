@@ -221,6 +221,17 @@ This command is used to put a file into the ftp server in whatever directory you
 * curl http://10.0.5.x/backdoor.php?cmd=cat+/etc/passwd
 The backdoor php allowed me to run commands from a web browser or within the terminal. After the "cmd" in the command you can put any regular command, and spaces are filled with "+".
 
+# Weevely
+### Commands
+* sudo weevely generate (password) (*.php)
+This command generates a php agent, it gives it a name and a password. 
+
+* sudo weevely http://10.0.5.x/upload/*.php (password)
+This command is what starts a weevely session. This one was run after adding the weevely php agent I created to the Pippin server. 
+
+### How to run weevely
+If you just run weevely it will give you a list of the different commands you can use with it. In this list it shows you how to create a new php agent, which is what I used during assignment 8.1. It also tells you how to run weevely in a terminal to start a session, which I also used in 8.1. 
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
@@ -242,3 +253,6 @@ In this lab I did not run into any trouble. All of the commands worked correctly
 
 ### Lab 7.1
 In this lab I ran into one issue when I was trying to run the curl command to create the bash script file. When creating a file using the curl and a backdoor php you have to put the part of the command after curl in quotation marks. One mistake made by Pippin's administrator is having an open ftp port that is easily accessible. This allows someone to access important files on Pippin's system, like the php file I used to find the peregrin.took accounts password. I could then easily start an ssh session to that system. I was able to relatively easily crack the password for Pippin as well because it is very simple. Making the password harder to guess is important because it makes it harder to crack. 
+
+### Assignment 8.1
+During this assignment I ran into some issues with figuring out how to get the first curl command to run so I could dump the passwd file. I ended up running the command with the php file I created in the webshells 7.1 assignment, rather than the simple-backdoor.php and that worked. I used weevely to create my own php agent, which I then added to the Pippin server via ftp. I then started a weevely session and I was able to dump the passwd file with that.
