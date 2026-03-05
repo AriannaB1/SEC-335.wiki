@@ -210,6 +210,17 @@ I used wget to transfer the c file from my Linux to the cupcake machine. The com
 ## Compiling and running a privilege escalation exploit 
 I ran "gcc (c file) -o cow -lpthread -lcrypt" which changes the c file into an executable file named cow. Because people had already created cow and ran it, i had to use "nano /tmp/passwd.bak" to change the name of the bak file to passwd2.bak so that cow would run properly. After changing that I run cow with "./cow" and it created a root user and allows you to set a password for the account. Then I used "su - (root username)" and the password I just created to get privileged access on the machine.
 
+# Exploiting Pippin
+## New Commands
+* ftp 10.0.5.x
+ftp stands for file transfer protocol, it allows files to be transferred between an client and a server.
+
+* put "name of file"
+This command is used to put a file into the ftp server in whatever directory you are in.
+
+* curl http://10.0.5.x/backdoor.php?cmd=cat+/etc/passwd
+The backdoor php allowed me to run commands from a web browser or within the terminal. After the "cmd" in the command you can put any regular command, and spaces are filled with "+".
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
@@ -228,3 +239,6 @@ In this lab I did not run into many issues. One issue I had was looking for the 
 
 ### Lab 6.1
 In this lab I did not run into any trouble. All of the commands worked correctly, it just took a long time since I had to use rockyou.txt as the wordlist for both hashcat and JtR. I think that using generated passwords and keeping them in a password manger is very important because there are so many kinds of leaked passwords that are easily findable. Its important to have very unique, hard to crack passwords.
+
+### Lab 7.1
+In this lab I ran into one issue when I was trying to run the curl command to create the bash script file. When creating a file using the curl and a backdoor php you have to put the part of the command after curl in quotation marks. One mistake made by Pippin's administrator is having an open ftp port that is easily accessible. This allows someone to access important files on Pippin's system, like the php file I used to find the peregrin.took accounts password. I could then easily start an ssh session to that system. I was able to relatively easily crack the password for Pippin as well because it is very simple. Making the password harder to guess is important because it makes it harder to crack. 
