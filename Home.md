@@ -274,6 +274,7 @@ This explains how to create a PowerShell reverse shell that is accessible on Kal
 3. Go back to the nc session to check and make sure it successfully connected. 
 
 4. Run this command to display the proper prompt if it is missing
+
 `python3 -c 'import pty; pty.spwan("/bin/bash")'`
 
 # Reflections 
