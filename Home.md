@@ -319,17 +319,5 @@ During this assignment I did not run into any serious issues. The command I used
 * **subprocess.call("/bin/bash",shell=True)**: this spawns a bash shell using the OS to launch it, and because the previous lines already redirected all input and output to the socket, the shell appears in my Kali nc terminal instead of on the target machine.
 
 ### Lab 9.2
-This lab was exploiting gloin.shire.org. To find the IP address for gloin I used the command `nslookup gloin.shire.org 10.0.5.22`. To find the open ports I used `nmap 10.0.5.31`. 
+This lab was exploiting gloin.shire.org, and I did not run into many issues with this lab. One main issue I ran into was when I was trying to ssh into the gloin system I was using "admin" in the command and it wasn't working because it was actually "administrator". One thing I had to do some research on was what sql injection would let me bypass the login page that you get when you look up 10.0.5.31. 
 
-I then went to https://10.0.5.31 and it took me to a login page. I bypassed this login page using the sql injection `' OR 1=1 --`. This bypasses the login by using ' to close the username field early, sets a condition using OR so that it sees 1=1 which is always true, and comments out the password check entirely using --, tricking the database into granting access without valid credentials. This took me to a page the looked like a submission page for an entrance exam. 
-
-I then used `searchsploit Entrance Exam` to see if there were any exploits associated with that keyword, there were four results. I used `searchsploit -m (filename).txt` to copy the files to my current directory. I used the cat command to look through them all to see which one would work to find the root user and password. I ended up using the one called "'Multiple' SQL injection", I copied the command provided and pasted it into my browser. It displayed the user and the hash for the password. 
-
-Next I used hashcat and rockyou.txt to crack the hashed password I found. 
-`sudo hashcat -m 0 -a 0 hash.txt rockyou.txt`
-
-The -m 0 -a 0 lets hashcat know that the hash is MD5 and sets the attack mode, in this case its a dictionary attack so it goes through every word in the rockyou.txt file and tries it till it finds a match. 
-
-It successfully cracked the hash and I got the password for the root user. I used `ssh administrator@10.0.5.31` to access the gloin system.
-
-To find the user flag I used `cd /Users` and `ls` to see the users on the gloin system. I went to the gloin user and saw the file user-flag.txt, and using the cat command I saw the flag. To find the root flag I went back to the Administrator user and under there I found a file called root-flag.txt, so I used the cat command to see the flag.
