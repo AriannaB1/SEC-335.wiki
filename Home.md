@@ -285,6 +285,23 @@ This explains how to create a PowerShell reverse shell that is accessible on Kal
 
 `python3 -c 'import pty; pty.spwan("/bin/bash")'`
 
+# suid and world writable hunting techniques
+### Commands
+`find / -perm -u=s -type f 2>/dev/null`
+This command searches the whole system for suid programs.
+
+
+`find / -perm /4000 2>/dev/null`
+This command searches the whole system for suid programs, the difference is the /4000 part tells it to match with any file that has the suid bit.
+
+
+`find /etc -perm -o+w -type f 2>/dev/null`
+This commands finds world writable files under the /etc directory.
+
+
+`find / -perm -o+w -type f 2>/dev/null`
+This command looks through the whole system to find world writable files.
+
 # Reflections 
 ### Activity 2.1
 In this lab I struggled to get the one liner commands to work properly. I was unsure what to actually use grep for at first in the first command, but it was used to display only the IP's in the output. Also, when I was trying to write out the bash script file to run nmap -sn I had a hard time because it had been a long time since I had written a script, so I did not really remember what to write. The script I used runs the nmap command and uses grep to see if the host is up, and then if that parameter is fulfilled it displays the IP. Another thing to remember is when you open a file in the command prompt to edit, make sure you use sudo nano "filename" or you will not be able to save the changes you make.
