@@ -37,6 +37,6 @@ You can then invoke a shell by running:
 
 `shell -t`
 
-Then you can run this command which will prompt you to input the accounts password:
+Then you can run this command which will prompt you to input the accounts password to gain root access on Nancurinir:
 
 `su gandalf`
