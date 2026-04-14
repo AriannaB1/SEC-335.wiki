@@ -32,3 +32,6 @@ During this assignment I did not run into any serious issues. The command I used
 
 ### Lab 9.2
 This lab was exploiting gloin.shire.org, and I did not run into many issues with this lab. One main issue I ran into was when I was trying to ssh into the gloin system I was using "admin" in the command and it wasn't working because it was actually "administrator". One thing I had to do some research on was what sql injection would let me bypass the login page that you get when you look up 10.0.5.31. 
+
+### Activity 11.1
+Using Metasploit was easier than when I did the pervious lab, but it was only really easy because I already had the passwords I needed to gain access to Nancurinir from the previous lab. I think the benefits of doing the hands on way is that you get to see all the details as you go, while with Metasploit I only saw very basic information. It was nice to be able to have a way to just find the exploits associated with phpmyadmin rather than having to research each one. One issue I ran into with this lab was I accidently forgot to add "/" to the end of "/phpmyadmin" when setting it as the target uri, so it wasn't connecting.
